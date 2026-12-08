@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Portofolio | Misbakhul Mustofin</title>
-    <link rel="icon" type="image/x-icon" href="https://media.mayar.id/images/0702dec7-5a60-4897-a6ec-69396fde8bc1.jpeg">
+    <link rel="icon" type="image/png" href="img/mustofincircle.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <script src="https://unpkg.com/feather-icons"></script>
@@ -49,15 +49,18 @@
                 sessionStorage.removeItem('selectedPortfolioItem');
             } else {
                 console.log("Data tidak ada di sessionStorage, memanggil API.");
-                const apiUrl = `https://script.google.com/macros/s/AKfycbzuQ2vg0P-tCJNm6uGQvuzwFHkoTqYTik6yXcl_xLKtvV-MQXZYeISr2dp1A4RBnf-1ww/exec?id=${id}`;
+                const apiUrl = 'https://script.google.com/macros/s/AKfycbxKeOYr_LLZ82hEBkcqQUtQNLGmryKm88pilFHjm4erStFEg877LfIYmMnfRXlhjyWsKg/exec?page=portfolio';
                 fetch(apiUrl)
                     .then(response => {
                         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                         return response.json();
                     })
                     .then(response => {
-                        if (response.status === 'success' && response.data) {
-                            renderContent(response.data);
+                        const item = response.status === 'success' && Array.isArray(response.data)
+                            ? response.data.find(d => String(d.id) === String(id))
+                            : null;
+                        if (item) {
+                            renderContent(item);
                         } else {
                             throw new Error("Data portofolio tidak ditemukan di API.");
                         }
@@ -104,7 +107,7 @@
 
                 switch(type) {
                     case 'gallery':
-                        itemsHtml = `<div class="grid grid-cols-2 md:grid-cols-3 gap-4">${itemList.map(img => `<div><a href="${img}" target="_blank" rel="noopener noreferrer"><img src="${img}" alt="Lampiran Gambar" class="w-full h-32 object-cover rounded transition-transform duration-200 hover:scale-105"></a></div>`).join('')}</div>`;
+                        itemsHtml = `<div class="grid grid-cols-2 md:grid-cols-3 gap-4">${itemList.map(img => `<div><a href="${img}" target="_blank" rel="noopener noreferrer"><img src="${img}" referrerpolicy="no-referrer" loading="lazy" alt="Lampiran Gambar" class="w-full h-32 object-cover rounded transition-transform duration-200 hover:scale-105"></a></div>`).join('')}</div>`;
                         break;
                     case 'links':
                         itemsHtml = `<div class="space-y-3">${itemList.map(link => {
@@ -127,9 +130,11 @@
             }
 
             function renderContent(data) {
+                data = window.normalizePortfolioItem(data);
                 document.title = `${data.title} | Portofolio Mustofin`;
                 
                 const categoryColors = { 
+                    ai: 'bg-amber-500',
                     project: 'bg-blue-500',
                     teaching: 'bg-green-500',
                     speaking: 'bg-purple-500',
@@ -152,7 +157,7 @@
                     <div class="bg-white rounded-lg shadow-xl overflow-hidden">
                         <div class="md:flex">
                             <div class="md:w-1/2">
-                                <img src="${data.image_cover}" alt="${data.title}" class="w-full h-full object-cover project-image">
+                                <img src="${data.image_cover}" referrerpolicy="no-referrer" alt="${data.title}" class="w-full h-full object-cover project-image">
                             </div>
                             <div class="p-8 md:w-1/2 flex flex-col">
                                 <span class="inline-block px-3 py-1 text-sm font-semibold text-white rounded-full mb-4 self-start ${categoryColors[data.type] || 'bg-gray-500'}">${data.category_label}</span>

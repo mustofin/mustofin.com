@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontak | Misbakhul Mustofin</title>
-    <link rel="icon" type="image/x-icon" href="https://media.mayar.id/images/0702dec7-5a60-4897-a6ec-69396fde8bc1.jpeg">
+    <meta name="description" content="Hubungi Misbakhul Mustofin untuk pelatihan AI, pendampingan adopsi AI dan transformasi digital, implementasi sistem, atau undangan sebagai pembicara.">
+    <link rel="icon" type="image/png" href="img/mustofincircle.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <script src="https://unpkg.com/feather-icons"></script>
@@ -31,8 +32,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h1 class="text-4xl font-bold text-gray-900 mb-4">Hubungi Saya</h1>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Mari berdiskusi tentang proyek, kolaborasi, pertanyaan, atau
-                    kesempatan lainnya</p>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Ingin tim Anda mulai memakai AI, membutuhkan pendamping transformasi digital, atau mencari
+                    pemateri? Ceritakan kebutuhan Anda di sini.</p>
             </div>
 
             <div class="flex flex-col lg:flex-row gap-12">
@@ -58,13 +59,11 @@
                                 <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subjek</label>
                                 <select id="subject" name="subject"
                                     class="form-input w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <option value="Digitalisasi Sekolah/Universitas">Digitalisasi Sekolah/Universitas
-                                    </option>
-                                    <option value="Otomatisasi Operasional Bisnis">Otomatisasi Operasional Bisnis
-                                    </option>
-                                    <option value="Pembuatan Web Profile">Pembuatan Web Profile</option>
-                                    <option value="Permintaan Pelatihan">Permintaan Pelatihan</option>
+                                    <option value="Pelatihan AI / Vibe Coding">Pelatihan AI / Vibe Coding</option>
+                                    <option value="Pendampingan Adopsi AI &amp; Transformasi Digital">Pendampingan Adopsi AI &amp; Transformasi Digital</option>
                                     <option value="Undangan sebagai Pembicara">Undangan sebagai Pembicara</option>
+                                    <option value="Implementasi Sistem &amp; Otomasi">Implementasi Sistem &amp; Otomasi</option>
+                                    <option value="Peluang Kerja / Rekrutmen">Peluang Kerja / Rekrutmen</option>
                                     <option value="Lainnya">Lainnya</option>
                                 </select>
                             </div>
@@ -128,6 +127,14 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             feather.replace();
+
+            // Pilih subjek otomatis dari tautan, mis. contact.html?subject=Undangan%20sebagai%20Pembicara
+            const presetSubject = new URLSearchParams(window.location.search).get('subject');
+            const subjectSelect = document.getElementById('subject');
+            if (presetSubject && subjectSelect) {
+                const match = [...subjectSelect.options].find(o => o.value === presetSubject);
+                if (match) subjectSelect.value = match.value;
+            }
 
             const form = document.getElementById('contactForm');
             const submitButton = document.getElementById('submit-button');

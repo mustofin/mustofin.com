@@ -1,3 +1,15 @@
+// Apps Script portofolio memecah teks yang mengandung koma menjadi array.
+// Gabungkan kembali dengan ", " untuk kolom teks biasa; kolom daftar tetap array.
+window.normalizePortfolioItem = function (item) {
+    const LIST_FIELDS = ['section_1_content', 'section_2_content', 'attachment_items'];
+    const out = {};
+    Object.keys(item || {}).forEach(key => {
+        const v = item[key];
+        out[key] = Array.isArray(v) && !LIST_FIELDS.includes(key) ? v.map(x => String(x).trim()).join(', ') : v;
+    });
+    return out;
+};
+
 document.addEventListener("DOMContentLoaded", function() {
     
     // Fungsi untuk memuat komponen (navbar, footer)
@@ -52,6 +64,8 @@ document.addEventListener("DOMContentLoaded", function() {
         // Setelah semua komponen dimuat, jalankan fungsi-fungsi ini
         setActiveNavLink();
         setupMobileMenu(); // Jalankan fungsi menu mobile
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
         feather.replace(); // Render semua ikon
     }).catch(error => {
         console.error("Gagal memuat komponen penting:", error);
