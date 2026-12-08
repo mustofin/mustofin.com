@@ -1,5 +1,25 @@
 // Apps Script portofolio memecah teks yang mengandung koma menjadi array.
 // Gabungkan kembali dengan ", " untuk kolom teks biasa; kolom daftar tetap array.
+// Format teks panjang dari Sheet: baris kosong = paragraf baru, **tebal**, baris "**Judul**" sendiri = subjudul.
+// Kalau teks sudah berisi HTML, biarkan apa adanya.
+window.formatRichText = function (text) {
+    if (!text) return '';
+    const str = String(text);
+    if (/<\/?(p|div|ul|ol|li|br|strong|b|h\d)\b/i.test(str)) return str;
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return str.replace(/\r/g, '').split(/\n\s*\n/).map(block => {
+        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+        if (!lines.length) return '';
+        let html = '';
+        if (/^\*\*[^*]+\*\*$/.test(lines[0])) {
+            html += `<h3 class="text-lg font-semibold text-gray-800 mt-2">${esc(lines.shift().slice(2, -2))}</h3>`;
+        }
+        if (lines.length) html += `<p>${lines.map(inline).join('<br>')}</p>`;
+        return html;
+    }).join('');
+};
+
 window.normalizePortfolioItem = function (item) {
     const LIST_FIELDS = ['section_1_content', 'section_2_content', 'attachment_items'];
     const out = {};

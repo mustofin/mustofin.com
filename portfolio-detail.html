@@ -141,6 +141,7 @@
                     event: 'bg-yellow-500',
                     research: 'bg-red-500',
                     apps: 'bg-indigo-500',
+                    digitalisasi_sekolah: 'bg-teal-500',
                 };
                 
                 const detailsHtml = [
@@ -164,7 +165,7 @@
                                 <h1 class="text-3xl font-bold text-gray-800 mb-4">${data.title}</h1>
                                 <div class="flex items-center text-gray-500 mb-6"><i data-feather="calendar" class="mr-2"></i><span>${data.date}</span></div>
                                 ${detailsHtml}
-                                <div class="text-gray-600 mb-8 space-y-4 flex-grow">${data.description_long}</div>
+                                <div class="text-gray-600 mb-8 space-y-4 flex-grow">${window.formatRichText(data.description_long)}</div>
                                 ${section1Html}
                                 ${section2Html}
                             </div>
